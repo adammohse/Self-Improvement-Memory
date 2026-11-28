@@ -1,0 +1,206 @@
+
+{
+  "name": "pi-sim",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Controlled self-improvement infrastructure for Pi Agent.",
+  "type": "module",
+  "keywords": [
+    "pi-package",
+    "self-improvement",
+    "sim"
+  ],
+  "pi": {
+    "extensions": [
+      "./extensions/index.ts"
+    ],
+    "skills": [
+      "./skills/self-improvement"
+    ],
+    "changelogPath": "./CHANGELOG.md"
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "*",
+    "typebox": "*"
+  }
+}
+
+
+{
+  "name": "pi-sim",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Passive deterministic SIM memory recorder.",
+  "keywords": [
+    "pi-package"
+  ],
+  "pi": {
+    "extensions": [
+      "./extensions/index.ts"
+    ],
+    "skills": [
+      "./skills/sim-memory"
+    ],
+    "prompts": [],
+    "themes": [],
+    "changelogPath": "./CHANGELOG.md"
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "1.6.0"
+  }
+}
+
+{
+  "problem_id": "SIM-0001",
+  "root_cause": {
+    "hypothesis": "...",
+    "aliases": []
+  },
+  "attempts": [
+    {
+      "attempt_id": "ATT-0001",
+      "modification": {
+        "description": "...",
+        "rationale": "...",
+        "artifact_hash": "..."
+      },
+      "predicted_outcomes": {
+        "tasks_expected_to_improve": [],
+        "expected_score_change": null
+      },
+      "observed_outcomes": {
+        "baseline_score": null,
+        "candidate_score": null,
+        "improved_tasks": [],
+        "regressed_tasks": [],
+        "prediction_failures": []
+      },
+      "provenance": {
+        "domain": "...",
+        "benchmark": "...",
+        "policy_model": "...",
+        "round": 1,
+        "campaign_id": "..."
+      }
+    }
+  ]
+}
+
+
+O:\Pi-Infrastructure\
+│
+├── packages\
+│   └── pi-sim\
+│       ├── package.json
+│       ├── README.md
+│       ├── CHANGELOG.md
+│       │
+│       ├── extensions\
+│       │   └── index.ts
+│       │
+│       ├── skills\
+│       │   └── sim-memory\
+│       │       └── SKILL.md
+│       │
+│       ├── src\
+│       │   ├── controller.ts
+│       │   ├── observer.ts
+│       │   ├── recorder.ts
+│       │   ├── authority.ts
+│       │   ├── validation.ts
+│       │   ├── redaction.ts
+│       │   └── storage.ts
+│       │
+│       ├── schemas\
+│       │   └── memory-record.schema.json
+│       │
+│       └── tests\
+│
+├── memory\
+│   └── sim\
+│       ├── projects\
+│       ├── sessions\
+│       ├── events\
+│       ├── checkpoints\
+│       └── archive\
+│
+├── config\
+├── logs\
+└── backups\
+
+
+pi-sim/
+├── package.json
+├── README.md
+├── CHANGELOG.md
+├── extensions/
+│   └── index.ts
+├── skills/
+│   └── sim-memory/
+│       └── SKILL.md
+├── src/
+│   ├── controller.ts
+│   ├── authority.ts
+│   ├── observer.ts
+│   ├── recorder.ts
+│   ├── validation.ts
+│   ├── redaction.ts
+│   ├── integrity.ts
+│   ├── recovery.ts
+│   ├── storage.ts
+│   ├── campaign.ts
+│   ├── proposer.ts
+│   ├── evaluator.ts
+│   ├── selector.ts
+│   ├── baseline.ts
+│   └── isolation.ts
+├── schemas/
+│   ├── memory-record.schema.json
+│   ├── recording-policy.schema.json
+│   ├── campaign.schema.json
+│   └── evaluation.schema.json
+└── tests/
+
+---
+name: sim-memory
+description: Documentation standard for passive
+  structured SIM memory recording.
+disable-model-invocation: true
+---
+
+# SIM Memory Documentation Standard
+
+## Purpose
+
+Define the required documentation points for
+deterministic session memory recording.
+
+## Recording authority
+
+Memory capture is controlled by the SIM
+extension and its validated recording policy.
+
+The language model does not control recording
+activation, validation, persistence or deletion.
+
+## Required memory points
+
+- Session identity
+- Task requirements
+- Model identity
+- Execution history
+- Observed results
+- Failure evidence
+- Permission evidence
+- Turn checkpoints
+- Session closure
+
+## Restrictions
+
+- No autonomous model inference.
+- No autonomous self-improvement.
+- No permission bypass.
+- No modification of recording policy.
+- No fabrication of execution evidence.
+- No unauthorized deletion of memory.
