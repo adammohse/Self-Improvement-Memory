@@ -1,3 +1,22 @@
+---
+title: Self-Improvement Memory
+emoji: 🧠
+colorFrom: blue
+colorTo: indigo
+sdk: static
+app_file: index.html
+pinned: false
+license: mit
+short_description: Model-independent persistent memory for Pi Agent
+tags:
+  - pi-agent
+  - agent-memory
+  - typescript
+  - local-first
+  - self-improvement
+---
+
+
 # Self-Improvement Memory (SIM)
 
 A lightweight, passive observation archive for [Pi Agent](https://pi.dev/).
@@ -23,37 +42,28 @@ Restart Pi, then run:
 ```
 
 SIM starts recording automatically in trusted projects. No additional language model is required for passive observation recording.
-## File Architecture 
+## File Architecture
 
+```text
 Self-Improvement-Memory/
-
 ├── .github/
-
 │   └── workflows/
-
+│       ├── sync-to-huggingface.yml
 │       └── test.yml
-
 ├── skills/
-
 │   └── self-improvement/
-
 │       └── SKILL.md
-
 ├── .gitignore
-
 ├── archive.mjs
-
 ├── CHANGELOG.md
-
+├── index.html
 ├── index.ts
-
 ├── LICENSE
-
 ├── package.json
-
 ├── README.md
-
 └── test.mjs
+```
+
 
 ## Use
 
