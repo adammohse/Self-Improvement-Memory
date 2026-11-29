@@ -1,0 +1,1 @@
+Get-Content -Raw "$HOME\Self-Improvement-Memory-release\.github\workflows\test.yml" | Set-Clipboard
