@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="SIM — model-independent persistent memory for Pi Agent." name="description"/>
+<title>SIM | Self-Improvement Memory</title>
+<style>
+:root{color-scheme:dark;--bg:#0c1220;--panel:#131e30;--line:#29384f;--text:#e8eef7;--muted:#a8b7cd;--accent:#91b8ff}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 system-ui,sans-serif}main,nav,footer{max-width:1050px;margin:auto;padding:24px}nav{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line)}a{color:var(--accent)}nav a{text-decoration:none}header{padding:65px 0 45px}h1{font-size:clamp(38px,7vw,68px);line-height:1.07;letter-spacing:-.045em;margin:15px 0}h2{font-size:25px;letter-spacing:-.02em;margin:0 0 15px}h3{font-size:18px;margin:0 0 8px}p{margin:0 0 16px;color:var(--muted)}.eyebrow{font:600 12px system-ui;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}.lead{max-width:700px;font-size:20px}.links{display:flex;flex-wrap:wrap;gap:12px;margin-top:25px}.button{display:inline-block;padding:11px 18px;border:1px solid var(--line);border-radius:8px;text-decoration:none;font-weight:650}.primary{background:#a9c8ff;color:#10203a;border-color:#a9c8ff}section{margin:28px 0 45px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.panel{padding:22px;border:1px solid var(--line);background:var(--panel);border-radius:12px}.panel p{margin:0}.pipeline{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.node{flex:1;min-width:140px;text-align:center;border:1px solid var(--line);background:var(--panel);padding:16px 10px;border-radius:8px}.arrow{color:var(--accent)}code{font-family:ui-monospace,monospace;color:#c8dcff}.note{border-left:3px solid var(--accent);padding:8px 18px}footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px}@media(max-width:550px){.pipeline{flex-direction:column;align-items:stretch}.arrow{text-align:center;transform:rotate(90deg)}header{padding-top:35px}}
+
+html{scroll-padding-top:24px}.doc-section{border-top:1px solid var(--line);padding-top:26px}.doc-section h3{margin:26px 0 10px}.doc-section ul{color:var(--muted);padding-left:24px}.doc-section li{margin:8px 0}.doc-section pre{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px 20px;overflow:auto;line-height:1.55;font-size:14px}.doc-section :not(pre)>code{overflow-wrap:anywhere}.doc-section table{border-collapse:collapse;width:100%;margin:16px 0;color:var(--text);font-size:15px}.doc-section th,.doc-section td{border:1px solid var(--line);padding:10px 14px;text-align:left}.doc-section th{background:var(--panel)}.doc-section td{color:var(--muted)}.toc{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;color:var(--muted);border:1px solid var(--line);border-radius:8px;padding:16px;background:var(--panel)}.toc a{white-space:normal}.navigation-note{font-size:13px;margin-top:14px;max-width:720px}.doc-section strong,#overview strong{color:var(--text)}a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}@media(max-width:550px){.doc-section th,.doc-section td{padding:7px;font-size:13px}.doc-section pre{padding:12px}.toc{gap:8px}}</style>
+</head>
+<body>
+<nav><strong>SIM / PI AGENT</strong><a href="https://github.com/adammohse/Self-Improvement-Memory" rel="noopener noreferrer" target="_blank">GitHub ↗</a></nav>
+<main id="top">
+<section id="overview"><h2>Overview</h2><p>A lightweight, passive observation archive for <a href="https://pi.dev/" rel="noopener noreferrer" target="_blank">Pi Agent</a>.</p><p><strong>SIM records information. Pi interprets it. The user retains authority.</strong></p><p>SIM automatically records selected lifecycle and tool-execution metadata in local JSON Lines (JSONL) files. Pi can retrieve past observations using the read-only <code>sim_search</code> tool. SIM does not train models, run independent inference, execute improvement campaigns, or certify task success.</p></section><header><div class="eyebrow">Local agent infrastructure</div><h1>Self-Improvement<br/>Memory</h1><p class="lead">Model-independent persistent memory for Pi Agent. Record execution history, preserve useful observations and retrieve prior experience across sessions.</p><div class="links"><a class="button primary" href="#install">Installation and usage</a><a class="button" href="#file-architecture">Browse documentation</a></div><p class="navigation-note">External links open in a new tab. If your browser blocks navigation inside the Space, copy the link address or open it using the browser context menu. All installation and usage documentation is available below.</p></header>
+<section><h2>Record. Archive. Retrieve.</h2><div class="grid"><article class="panel"><h3>Passive recording</h3><p>Uses native Pi lifecycle events to capture execution observations without requiring a separate language model.</p></article><article class="panel"><h3>Persistent history</h3><p>Stores structured records locally using JSONL, with archival and historical retrieval capabilities.</p></article><article class="panel"><h3>Model independence</h3><p>Separates memory infrastructure from the model responsible for interpreting prior experience.</p></article><article class="panel"><h3>Read-only retrieval</h3><p>Exposes historical memory through <code>sim_search</code> so Pi can consult previous observations.</p></article></div></section>
+<section><h2>Architecture</h2><div class="pipeline"><div class="node">Pi Agent<br/><small>Lifecycle events</small></div><span aria-hidden="true" class="arrow">→</span><div class="node">SIM recorder<br/><small>Filtered observations</small></div><span aria-hidden="true" class="arrow">→</span><div class="node">Local JSONL<br/><small>Persistent archive</small></div><span aria-hidden="true" class="arrow">→</span><div class="node">sim_search<br/><small>Historical retrieval</small></div></div></section>
+
+
+<section id="documentation"><h2>Documentation</h2><div aria-label="Table of contents" class="toc"><strong>Contents:</strong> <a href="#install">Install</a> · <a href="#file-architecture">File Architecture</a> · <a href="#use">Use</a> · <a href="#storage-configuration">Storage configuration</a> · <a href="#privacy-and-limits">Privacy and limits</a> · <a href="#development-and-validation">Development and Validation</a> · <a href="#uninstall">Uninstall</a> · <a href="#authors-and-acknowledgments">Authors and Acknowledgments</a> · <a href="#license">License</a></div></section><section class="doc-section" id="install"><h2>Install</h2><p>Requires Pi Agent (tested with version 1.7.0), Git for Git-based installation, and a writable local archive directory. Review the extension before installing: Pi extensions run with your operating-system permissions.</p><pre><code class="language-sh">pi install git:github.com/adammohse/Self-Improvement-Memory
+</code></pre><p>Alternatively, clone the repository and run <code>pi install</code> with its absolute local path.</p><p>Restart Pi, then run:</p><pre><code class="language-text">/sim-status
+</code></pre><p>SIM starts recording automatically in trusted projects. No additional language model is required for passive observation recording.</p></section><section class="doc-section" id="file-architecture"><h2>File Architecture</h2><pre><code class="language-text">Self-Improvement-Memory/
+├── .github/
+│   └── workflows/
+│       ├── sync-to-huggingface.yml
+│       └── test.yml
+├── skills/
+│   └── self-improvement/
+│       └── SKILL.md
+├── .gitignore
+├── archive.mjs
+├── CHANGELOG.md
+├── index.html
+├── index.ts
+├── LICENSE
+├── package.json
+├── README.md
+└── test.mjs
+</code></pre></section><section class="doc-section" id="use"><h2>Use</h2><p>Recording starts automatically in trusted projects. To retrieve previous observations, ask Pi to call <code>sim_search</code> with, for example:</p><pre><code class="language-json">{"query":"tool_execution_end","limit":10}
+</code></pre><p>Search is literal metadata keyword matching, not semantic search. An optional <code>session_hash</code> narrows results. A missing observation is not evidence that an event did not occur. A tool reporting no error does not establish task success.</p><p><code>/sim-status</code> reports committed, pending, dropped and uncertain observations, plus storage and observation errors. Exit Pi normally to flush pending records.</p></section><section class="doc-section" id="storage-configuration"><h2>Storage configuration</h2><p>Default: <code>~/.pi-sim/passive-v2</code>. Set <code>SIM_ARCHIVE_ROOT</code> <strong>before starting Pi</strong> to an absolute existing parent directory on a writable local filesystem. The extension creates <code>passive-v2</code> beneath it. Optional legacy journals may be stored under <code>sessions</code> beneath the same parent. The default parent is created automatically. Use a dedicated directory owned by your account; do not use a shared or untrusted directory.</p><p>PowerShell:</p><pre><code class="language-powershell">New-Item -ItemType Directory -Force "$HOME\sim-memory" | Out-Null
+$env:SIM_ARCHIVE_ROOT = "$HOME\sim-memory"
+pi
+</code></pre><p>Linux/macOS:</p><pre><code class="language-sh">mkdir -p "$HOME/sim-memory"
+SIM_ARCHIVE_ROOT="$HOME/sim-memory" pi
+</code></pre><p>No fixed drive letter, volume UUID or provider configuration is required. This portable edition checks directory identity rather than authenticating a physical disk. Do not disconnect or replace the archive filesystem while Pi is running.</p></section><section class="doc-section" id="privacy-and-limits"><h2>Privacy and limits</h2><ul>
+<li>Records contain timestamps, event types, hashed identifiers, selected tool names, error indicators and reported durations. Raw prompts, arguments, command text and tool output are not stored.</li>
+<li>Direct user shell invocation records only the occurrence, not its outcome. Unrecognized tool names are projected as <code>other</code>.</li>
+<li>Search is bounded to 32 files, 16 MiB and 20 results; directory enumeration is also bounded. Historical search is not exhaustive.</li>
+<li>Queue capacity is 256; writes are batched asynchronously. Errors or queue saturation may lose observations. Abrupt termination can lose pending writes.</li>
+<li>Hash chains detect some corruption; they are not signatures or proof against an attacker who can rewrite files. Legacy schema validation is limited.</li>
+<li>Metadata can still reveal usage patterns. Keep archives private; no encryption or automatic retention/deletion is provided. The extension itself makes no network requests, but retrieved metadata can enter the model context and may be transmitted by your configured model provider.</li>
+<li>This is not a permission system or security sandbox. It cannot prevent other tools from accessing files if the host permits them.</li>
+<li>It does not preserve detailed solutions or reasoning and does not implement autonomous recursive self-improvement.</li>
+</ul></section><section class="doc-section" id="development-and-validation"><h2>Development and Validation</h2><p>Run the automated archive tests:</p><pre><code class="language-sh">node --test test.mjs
+</code></pre><h3>Automated compatibility testing</h3><table>
+<thead>
+<tr>
+<th>Operating system</th>
+<th>Node.js 22</th>
+<th>Node.js 24</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Windows</td>
+<td>PASS</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Ubuntu Linux</td>
+<td>PASS</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>macOS</td>
+<td>PASS</td>
+<td>PASS</td>
+</tr>
+</tbody>
+</table><p>All six GitHub Actions test environments passed.</p><h3>Native runtime validation</h3><ul>
+<li>Original SIM v0.2.0: Windows native recording, historical retrieval, tool success/error recording and restart tests passed.</li>
+<li>Portable SIM v0.2.1: Windows native initialization, recording, persistent storage and clean shutdown passed.</li>
+<li>Direct GitHub installation and automatic extension discovery passed.</li>
+<li>Native Windows integration tested with Pi Agent 1.7.0.</li>
+<li>Passive recording verified without a configured language model.</li>
+</ul><h3>Known validation limits</h3><p>Native Pi integration on Linux and macOS remains unverified. Portable model-driven retrieval requires additional runtime validation. Long-duration reliability and inference overhead have not been benchmarked.</p></section><section class="doc-section" id="uninstall"><h2>Uninstall</h2><pre><code class="language-sh">pi remove git:github.com/adammohse/Self-Improvement-Memory
+</code></pre><p>Restart Pi. Archive files are not automatically deleted. Back them up or remove them yourself when no Pi process is using them.</p></section><section class="doc-section" id="authors-and-acknowledgments"><h2>Authors and Acknowledgments</h2><p><strong>Project Creator and Maintainer:</strong> <a href="https://github.com/adammohse" rel="noopener noreferrer" target="_blank">adammohse</a></p><p><strong>AI Development Collaborator:</strong> ChatGPT (OpenAI)</p><p>Self-Improvement Memory (SIM) was developed through human–AI collaboration. The project creator established the objectives, architectural philosophy, operational requirements, and performed real-world deployment and acceptance testing.</p><p>ChatGPT contributed extensively to system architecture, software implementation, debugging, architectural simplification, test development, and technical documentation.</p><p>The project follows a fundamental design principle:</p><p><strong>SIM records information. Pi interprets information. The user retains authority.</strong></p><p>This independent open-source implementation is inspired by research into Self-Improvement Memory and continual recursive self-improvement. It is not an official implementation of the original research or affiliated with Google DeepMind or OpenAI.</p><p>Released under the MIT License.</p></section><section class="doc-section" id="license"><h2>License</h2><p>MIT. See <a href="https://github.com/adammohse/Self-Improvement-Memory/blob/main/LICENSE" rel="noopener noreferrer" target="_blank">LICENSE</a>.</p></section></main><footer>Self-Improvement Memory · <a href="https://github.com/adammohse/Self-Improvement-Memory" rel="noopener noreferrer" target="_blank">Source, license and development history</a> · <a href="#top">Back to top</a></footer>
+</body></html>
