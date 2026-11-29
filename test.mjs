@@ -4,4 +4,3 @@ test('volume failure suspends writes',async()=>{const base=await mkdtemp(join(aw
 test('legacy chain and strict projection',async()=>{const base=await mkdtemp(join(await realpath(tmpdir()),'sim-'));try{const old=join(base,'old'),id=digest('legacy'),dir=join(old,digest(id));await mkdir(dir,{recursive:true});const body={event_type:'session_initialization',integrity:{previous_record_hash:null},payload:{secret:'PRIVATE'},sequence:1,session_id:id,timestamp_utc:'2026-11-29T17:06:12.800Z'};const h=digest(JSON.stringify(body));await appendFile(join(dir,'events.jsonl'),JSON.stringify({...body,integrity:{...body.integrity,record_hash:h}})+'\n');const r=await search(join(base,'v2'),old,{query:'session_initialization'});assert.equal(r.results.length,1);assert.ok(!JSON.stringify(r).includes('PRIVATE'));}finally{await rm(base,{recursive:true,force:true});}});
 
 
-## Fix macOS fixture portability using canonical temporary paths
