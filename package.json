@@ -1,13 +1,51 @@
 {
   "name": "pi-sim-passive",
   "version": "0.2.1",
-  "private": true,
+  "private": false,
   "type": "module",
   "description": "Lightweight passive JSONL observation archive for Pi Agent",
   "license": "MIT",
-  "repository": { "type": "git", "url": "git+https://github.com/adammohse/Self-Improvement-Memory.git" },
-  "keywords": ["pi-package", "memory", "jsonl", "agent", "observability"],
-  "scripts": { "test": "node --test test.mjs" },
-  "pi": { "extensions": ["./index.ts"], "skills": ["./skills/self-improvement"], "changelogPath": "./CHANGELOG.md" },
-  "peerDependencies": { "@earendil-works/pi-coding-agent": "*", "typebox": "*" }
+  "author": "adammohse",
+  "homepage": "https://github.com/adammohse/Self-Improvement-Memory#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/adammohse/Self-Improvement-Memory.git"
+  },
+  "bugs": {
+    "url": "https://github.com/adammohse/Self-Improvement-Memory/issues"
+  },
+  "keywords": [
+    "pi-package",
+    "pi-agent",
+    "memory",
+    "jsonl",
+    "agent",
+    "observability",
+    "local-first",
+    "persistent-memory"
+  ],
+  "files": [
+    "index.ts",
+    "archive.mjs",
+    "skills/",
+    "test.mjs",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test test.mjs"
+  },
+  "pi": {
+    "extensions": ["./index.ts"],
+    "skills": ["./skills/self-improvement"],
+    "changelogPath": "./CHANGELOG.md"
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "*",
+    "typebox": "*"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
 }
