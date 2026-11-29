@@ -8,14 +8,21 @@ SIM automatically records selected lifecycle and tool-execution metadata in loca
 
 ## Install
 
-Requires Pi Agent (original Windows implementation tested with 1.7.0), Git for Git-based installation, and a writable local archive directory. Review the extension before installing: Pi extensions run with your operating-system permissions.
+Requires Pi Agent (tested with version 1.7.0), Git for Git-based installation, and a writable local archive directory. Review the extension before installing: Pi extensions run with your operating-system permissions.
 
 ```sh
-pi install git:github.com/adammohse/Self-Improvement-Memory@v0.2.1
+pi install git:github.com/adammohse/Self-Improvement-Memory
 ```
 
-The tag must exist before this command works. Alternatively, clone the repository and run `pi install` with its absolute local path. Restart Pi, then run `/sim-status`.
+Alternatively, clone the repository and run `pi install` with its absolute local path.
 
+Restart Pi, then run:
+
+```text
+/sim-status
+```
+
+SIM starts recording automatically in trusted projects. No additional language model is required for passive observation recording.
 ## File Architecture 
 
 Self-Improvement-Memory/
@@ -92,18 +99,39 @@ No fixed drive letter, volume UUID or provider configuration is required. This p
 - This is not a permission system or security sandbox. It cannot prevent other tools from accessing files if the host permits them.
 - It does not preserve detailed solutions or reasoning and does not implement autonomous recursive self-improvement.
 
-## Development
+## Development and Validation
+
+Run the automated archive tests:
 
 ```sh
 node --test test.mjs
 ```
 
-The original v0.2.0 Windows deployment passed native recording, retrieval, tool success/error recording and restart tests. The portable v0.2.1 adaptation requires separate native runtime acceptance; Linux and macOS compatibility is not yet established. Long-duration reliability and inference overhead are not benchmarked.
+### Automated compatibility testing
 
+| Operating system | Node.js 22 | Node.js 24 |
+|---|---|---|
+| Windows | PASS | PASS |
+| Ubuntu Linux | PASS | PASS |
+| macOS | PASS | PASS |
+
+All six GitHub Actions test environments passed.
+
+### Native runtime validation
+
+- Original SIM v0.2.0: Windows native recording, historical retrieval, tool success/error recording and restart tests passed.
+- Portable SIM v0.2.1: Windows native initialization, recording, persistent storage and clean shutdown passed.
+- Direct GitHub installation and automatic extension discovery passed.
+- Native Windows integration tested with Pi Agent 1.7.0.
+- Passive recording verified without a configured language model.
+
+### Known validation limits
+
+Native Pi integration on Linux and macOS remains unverified. Portable model-driven retrieval requires additional runtime validation. Long-duration reliability and inference overhead have not been benchmarked.
 ## Uninstall
 
 ```sh
-pi remove git:github.com/adammohse/Self-Improvement-Memory@v0.2.1
+pi remove git:github.com/adammohse/Self-Improvement-Memory
 ```
 
 Restart Pi. Archive files are not automatically deleted. Back them up or remove them yourself when no Pi process is using them.
