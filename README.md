@@ -17,20 +17,35 @@ pi install git:github.com/adammohse/Self-Improvement-Memory@v0.2.1
 The tag must exist before this command works. Alternatively, clone the repository and run `pi install` with its absolute local path. Restart Pi, then run `/sim-status`.
 
 ## File Architecture 
+
 Self-Improvement-Memory/
+
 ├── .github/
+
 │   └── workflows/
+
 │       └── test.yml
+
 ├── skills/
+
 │   └── self-improvement/
+
 │       └── SKILL.md
+
 ├── .gitignore
+
 ├── archive.mjs
+
 ├── CHANGELOG.md
+
 ├── index.ts
+
 ├── LICENSE
+
 ├── package.json
+
 ├── README.md
+
 └── test.mjs
 
 ## Use
