@@ -2,6 +2,29 @@
 
 A lightweight, passive observation archive for [Pi Agent](https://pi.dev/).
 
+## Cross-Platform Compatibility
+
+Self-Improvement Memory (SIM) is designed to support Windows, Linux, and macOS through a single, portable codebase.
+
+- Model-independent architecture
+- Compatible with local and cloud-hosted language models
+- No additional LLM or GPU requirements
+- Local-first JSONL storage
+- Automatic background observation recording
+- Read-only historical retrieval
+- No external databases or background services
+- Lightweight, asynchronous operation
+
+### Platform Support
+
+| Operating System | Status |
+|---|---|
+| Windows | Core functionality validated in v0.2.0 |
+| Linux | Designed for compatibility; runtime validation pending |
+| macOS | Designed for compatibility; runtime validation pending |
+
+SIM records information. Pi interprets information. The user retains authority.
+
 **SIM records information. Pi interprets it. The user retains authority.**
 
 SIM automatically records selected lifecycle and tool-execution metadata in local JSON Lines (JSONL) files. Pi can retrieve past observations using the read-only `sim_search` tool. SIM does not train models, run independent inference, execute improvement campaigns, or certify task success.
