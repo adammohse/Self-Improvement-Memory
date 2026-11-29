@@ -2,29 +2,6 @@
 
 A lightweight, passive observation archive for [Pi Agent](https://pi.dev/).
 
-## Cross-Platform Compatibility
-
-Self-Improvement Memory (SIM) is designed to support Windows, Linux, and macOS through a single, portable codebase.
-
-- Model-independent architecture
-- Compatible with local and cloud-hosted language models
-- No additional LLM or GPU requirements
-- Local-first JSONL storage
-- Automatic background observation recording
-- Read-only historical retrieval
-- No external databases or background services
-- Lightweight, asynchronous operation
-
-### Platform Support
-
-| Operating System | Status |
-|---|---|
-| Windows | Core functionality validated in v0.2.0 |
-| Linux | Designed for compatibility; runtime validation pending |
-| macOS | Designed for compatibility; runtime validation pending |
-
-SIM records information. Pi interprets information. The user retains authority.
-
 **SIM records information. Pi interprets it. The user retains authority.**
 
 SIM automatically records selected lifecycle and tool-execution metadata in local JSON Lines (JSONL) files. Pi can retrieve past observations using the read-only `sim_search` tool. SIM does not train models, run independent inference, execute improvement campaigns, or certify task success.
@@ -98,25 +75,6 @@ pi remove git:github.com/adammohse/Self-Improvement-Memory@v0.2.1
 ```
 
 Restart Pi. Archive files are not automatically deleted. Back them up or remove them yourself when no Pi process is using them.
-
-
-## Authors and Acknowledgments
-
-**Project Creator and Maintainer:** [adammohse](https://github.com/adammohse)
-
-**AI Development Collaborator:** ChatGPT (OpenAI)
-
-Self-Improvement Memory (SIM) was developed through human–AI collaboration. The project creator established the objectives, architectural philosophy, operational requirements, and performed real-world deployment and acceptance testing.
-
-ChatGPT contributed extensively to system architecture, software implementation, debugging, architectural simplification, test development, and technical documentation.
-
-The project follows a fundamental design principle:
-
-**SIM records information. Pi interprets information. The user retains authority.**
-
-This independent open-source implementation is inspired by research into Self-Improvement Memory and continual recursive self-improvement. It is not an official implementation of the original research or affiliated with Google DeepMind or OpenAI.
-
-Released under the MIT License.
 
 ## License
 
