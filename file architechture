@@ -1,0 +1,15 @@
+Self-Improvement-Memory/
+├── .github/
+│   └── workflows/
+│       └── test.yml
+├── skills/
+│   └── self-improvement/
+│       └── SKILL.md
+├── .gitignore
+├── archive.mjs
+├── CHANGELOG.md
+├── index.ts
+├── LICENSE
+├── package.json
+├── README.md
+└── test.mjs
