@@ -1,0 +1,14 @@
+node_modules/
+*.jsonl
+*.log
+.env
+.env.*
+.pi/
+.pi-sim/
+passive-v2/
+sessions/
+memory/
+backups/
+coverage/
+*.bak
+*.zip

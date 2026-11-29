@@ -1,0 +1,13 @@
+{
+  "name": "pi-sim-passive",
+  "version": "0.2.1",
+  "private": true,
+  "type": "module",
+  "description": "Lightweight passive JSONL observation archive for Pi Agent",
+  "license": "MIT",
+  "repository": { "type": "git", "url": "git+https://github.com/adammohse/Self-Improvement-Memory.git" },
+  "keywords": ["pi-package", "memory", "jsonl", "agent", "observability"],
+  "scripts": { "test": "node --test test.mjs" },
+  "pi": { "extensions": ["./index.ts"], "skills": ["./skills/self-improvement"], "changelogPath": "./CHANGELOG.md" },
+  "peerDependencies": { "@earendil-works/pi-coding-agent": "*", "typebox": "*" }
+}
