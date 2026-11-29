@@ -76,6 +76,25 @@ pi remove git:github.com/adammohse/Self-Improvement-Memory@v0.2.1
 
 Restart Pi. Archive files are not automatically deleted. Back them up or remove them yourself when no Pi process is using them.
 
+
+## Authors and Acknowledgments
+
+**Project Creator and Maintainer:** [adammohse](https://github.com/adammohse)
+
+**AI Development Collaborator:** ChatGPT (OpenAI)
+
+Self-Improvement Memory (SIM) was developed through human–AI collaboration. The project creator established the objectives, architectural philosophy, operational requirements, and performed real-world deployment and acceptance testing.
+
+ChatGPT contributed extensively to system architecture, software implementation, debugging, architectural simplification, test development, and technical documentation.
+
+The project follows a fundamental design principle:
+
+**SIM records information. Pi interprets information. The user retains authority.**
+
+This independent open-source implementation is inspired by research into Self-Improvement Memory and continual recursive self-improvement. It is not an official implementation of the original research or affiliated with Google DeepMind or OpenAI.
+
+Released under the MIT License.
+
 ## License
 
 MIT. See [LICENSE](LICENSE).
